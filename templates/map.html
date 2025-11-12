@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}我的旅行地图 - 旅行地图{% endblock %}
+
+{% block extra_css %}
+<!-- 优先使用本地文件，失败时使用CDN -->
+<link rel="stylesheet" href="{{ url_for('static', filename='lib/echarts/echarts.min.css') }}" 
+      onerror="this.onerror=null; this.href='https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.css'">
+{% endblock %}
+
+{% block content %}
+<div class="map-container">
+    <div class="map-sidebar">
+        <div class="sidebar-section">
+            <h3>添加旅行记录</h3>
+            <form id="travel-form" class="travel-form">
+                <div class="form-group">
+                    <input type="text" id="city-name" placeholder="城市名称" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="travel-date">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="companion" placeholder="旅行伴侣">
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="旅行留言" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="travel-image">上传图片</label>
+                    <input type="file" id="travel-image" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary">添加记录</button>
+            </form>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>我的记录</h3>
+            <div id="travel-records" class="travel-records">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>用户组</h3>
+            <div class="group-controls">
+                <button id="create-group-btn" class="btn btn-secondary">创建组</button>
+                <button id="join-group-btn" class="btn btn-secondary">加入组</button>
+            </div>
+            <div id="groups-list" class="groups-list">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>个人设置</h3>
+            <div class="avatar-upload">
+                <label for="avatar-input" class="btn btn-secondary">上传头像</label>
+                <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+            </div>
+        </div>
+    </div>
+    
+    <div class="map-main">
+        <div id="china-map" class="china-map"></div>
+        <div class="map-controls">
+            <button id="view-mode-btn" class="btn btn-control">我的地图</button>
+            <select id="group-select" class="group-select" style="display: none;">
+                <option value="">选择用户组</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- 城市详情模态框 -->
+<div id="city-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modal-city-name"></h2>
+        <div id="modal-content"></div>
+    </div>
+</div>
+
+<!-- 创建组模态框 -->
+<div id="create-group-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>创建用户组</h2>
+        <form id="create-group-form">
+            <div class="form-group">
+                <input type="text" id="group-name" placeholder="组名称" required>
+            </div>
+            <div class="form-group">
+                <textarea id="group-description" placeholder="组描述" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">创建</button>
+        </form>
+    </div>
+</div>
+
+<!-- 优先使用本地文件，失败时使用CDN -->
+<script>
+(function() {
+    var script = document.createElement('script');
+    script.src = "{{ url_for('static', filename='lib/echarts/echarts.min.js') }}";
+    script.onerror = function() {
+        // 如果本地文件加载失败，使用CDN
+        var cdnScript = document.createElement('script');
+        cdnScript.src = 'https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js';
+        cdnScript.onload = function() {
+            // CDN加载完成后，触发自定义事件
+            window.dispatchEvent(new Event('echartsLoaded'));
+        };
+        document.head.appendChild(cdnScript);
+    };
+    script.onload = function() {
+        // 本地文件加载完成后，触发自定义事件
+        window.dispatchEvent(new Event('echartsLoaded'));
+    };
+    document.head.appendChild(script);
+})();
+</script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}
+

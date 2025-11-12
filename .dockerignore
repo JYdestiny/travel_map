@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Database (将在容器中创建)
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploads (将在容器中创建，或使用卷挂载)
+uploads/
+
+# 保留本地依赖文件（用于兜底）
+!static/lib/
+!static/data/
+
+# Documentation
+README.md
+启动说明.md
+*.md
+
+# Logs
+*.log
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}旅行地图{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if current_user.is_authenticated %}
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🗺️ 旅行地图</div>
+            <div class="nav-menu">
+                <a href="{{ url_for('map') }}" class="nav-link">我的地图</a>
+                <div class="nav-user">
+                    {% if current_user.avatar_path %}
+                    <img src="{{ url_for('uploaded_file', filename=current_user.avatar_path) }}" 
+                         alt="{{ current_user.username }}" 
+                         class="user-avatar-small"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    {% endif %}
+                    <div class="avatar-initials" style="display: {{ 'none' if current_user.avatar_path else 'flex' }};">
+                        {{ current_user.username[0].upper() if current_user.username else '?' }}
+                    </div>
+                    <span>{{ current_user.username }}</span>
+                    <a href="{{ url_for('logout') }}" class="nav-link">退出</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+
